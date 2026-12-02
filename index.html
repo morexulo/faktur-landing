@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faktur · Ayudas para pymes de Madrid</title>
+<meta name="description" content="Cada lunes, las ayudas para pymes de Madrid que siguen abiertas, ordenadas por los días que les quedan. Para gestorías y asesorías.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concepto: la página es un boletín de un lunes. Todo se ordena por el tiempo que queda.
+   Columna asimétrica, cifras en mono, esquinas casi rectas, un solo acento (ultramar) y ámbar solo para urgencia. */
+:root{
+  --bg:#eceee9;        /* gris verdoso neutro, no crema */
+  --surface:#f7f8f5;
+  --ink:#16201c;
+  --muted:#5d6762;
+  --rule:#c9cec7;
+  --accent:#2535c9;    /* ultramar: acciones y enlaces */
+  --accent-ink:#ffffff;
+  --urgent:#a85a00;    /* ámbar oscuro: plazos < 30 días */
+  --urgent-bg:#f5e4c6;
+  --bar:#16201c;
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121715;--surface:#1a211e;--ink:#e8ece6;--muted:#9aa59d;--rule:#2f3834;
+  --accent:#8d9bff;--accent-ink:#0c1020;--urgent:#f2b45a;--urgent-bg:#3a2a10;--bar:#e8ece6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715;--surface:#1a211e;--ink:#e8ece6;--muted:#9aa59d;--rule:#2f3834;
+  --accent:#8d9bff;--accent-ink:#0c1020;--urgent:#f2b45a;--urgent-bg:#3a2a10;--bar:#e8ece6;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* cabecera */
+.top{padding-block:20px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule)}
+.mark{font:700 26px/1 var(--display);letter-spacing:-.02em}
+.mark i{font-style:normal;color:var(--accent)}
+.top small{font:500 12px/1.3 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:right}
+
+/* hero asimétrico */
+.hero{padding-block:clamp(36px,7vw,84px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:start}
+h1{font:700 clamp(34px,5.6vw,62px)/1.02 var(--display);letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+.lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--body);padding:16px 22px;border:0;border-radius:2px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+form.inline{display:flex;gap:0;max-width:480px}
+form.inline input{border-right:0;min-width:0}
+form.inline .btn{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.embudo{margin:0;padding:0;list-style:none;font-family:var(--mono)}
+.embudo li{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.embudo li:last-child{border-bottom:1px solid var(--rule)}
+.embudo b{font:600 clamp(40px,6vw,64px)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.3ch}
+.embudo span{font:400 14px/1.35 var(--body);color:var(--muted)}
+.embudo li.hl b{color:var(--accent)}
+.fuente-nota{font:400 12px/1.5 var(--mono);color:var(--muted);margin:10px 0 0}
+
+/* secciones */
+section{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+h2{font:700 clamp(24px,3.2vw,32px)/1.12 var(--display);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.eyebrow{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+.side p{color:var(--muted);margin:0 0 12px;font-size:16px}
+
+/* tabla del boletín */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:15px}
+caption{caption-side:top;text-align:left;padding:12px 14px;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--rule)}
+th{font:500 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule)}
+td{padding:14px;vertical-align:top;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+tr.grp td{background:var(--bg);font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:9px 14px}
+.d{font:600 22px/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d small{display:block;font:400 11.5px/1.3 var(--mono);color:var(--muted);letter-spacing:0;margin-top:5px}
+.d.u{color:var(--urgent)}
+.bar{display:block;height:3px;background:var(--rule);margin-top:8px;width:70px}
+.bar i{display:block;height:100%;background:var(--bar)}
+.d.u .bar i{background:var(--urgent)}
+td .t{font-weight:600;display:block}
+td .o{color:var(--muted);font-size:14px}
+.m{font:500 14px/1.3 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:500 11.5px/1 var(--mono);padding:4px 6px;background:var(--urgent-bg);color:var(--urgent);border-radius:2px;white-space:nowrap}
+.pie{font:400 13px/1.5 var(--mono);color:var(--muted);margin:12px 0 0}
+
+/* prosa */
+.prosa p{margin:0 0 16px;max-width:36em}
+.prosa strong{font-weight:600}
+dl.f{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:0 20px;font-size:15px}
+dl.f dt{font:500 13px/1.5 var(--mono);padding:11px 0;border-top:1px solid var(--rule)}
+dl.f dd{margin:0;padding:11px 0;border-top:1px solid var(--rule);color:var(--muted)}
+
+/* precio */
+.precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 12px}
+.precio b{font:700 clamp(44px,7vw,72px)/1 var(--display);letter-spacing:-.04em}
+.precio span{font:400 15px/1.4 var(--mono);color:var(--muted)}
+
+/* formulario */
+form{display:grid;gap:16px;max-width:520px}
+label{font:500 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px}
+input,select{width:100%;font:17px/1.3 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-bottom:2px solid var(--ink);border-radius:0;padding:12px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+.ok[hidden]{display:none}
+.ok{padding:14px;border-left:4px solid var(--accent);background:var(--surface)}
+.legal{font-size:13px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.6 var(--mono);color:var(--muted)}
+
+@media (max-width:760px){
+  .hero,.cols{grid-template-columns:minmax(0,1fr)}
+  .top small{display:none}
+  dl.f{grid-template-columns:minmax(0,1fr)}
+  dl.f dt{padding-bottom:0;border-bottom:0}
+  dl.f dd{border-top:0;padding-top:2px}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Faktur<i>.</i></div>
+    <small>Boletín semanal<br>Ayudas para pymes · Madrid</small>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Se publicaron 182 ayudas para pymes de Madrid en un año. 17 siguen abiertas.</h1>
+      <p class="lead">Estamos preparando un aviso semanal con las que siguen abiertas, ordenadas por los días que les quedan, para que tu gestoría se lo reenvíe al cliente al que le encaja.</p>
+      <p class="eyebrow" style="margin-bottom:8px">Lista de espera</p>
+      <form id="fh" class="inline" novalidate>
+        <label for="eh" class="sr">Email</label>
+        <input id="eh" name="email" type="email" placeholder="tu@gestoria.es" autocomplete="email" required>
+        <button class="btn" type="submit">Apuntarme</button>
+      </form>
+      <p class="legal" id="okh" role="status" hidden style="margin-top:10px">Apuntado. Te escribimos cuando el primer aviso esté listo.</p>
+      <p class="legal" id="errh" role="alert" hidden style="margin-top:10px"></p>
+      <p class="legal" style="margin-top:10px">Sin pago ni compromiso. Solo te avisamos cuando salga.</p>
+    </div>
+    <div>
+      <ul class="embudo">
+        <li><b>182</b><span>convocatorias para pymes con ámbito Madrid, últimos 12 meses</span></li>
+        <li class="hl"><b>17</b><span>con plazo de solicitud que no ha vencido</span></li>
+      </ul>
+      <p class="fuente-nota">BDNS, convocatorias con beneficiario pyme en la Comunidad y el municipio de Madrid. Cifras a 2 de diciembre de 2026.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">El aviso del lunes</p>
+        <h2>Una lista, ordenada por lo que vence antes</h2>
+        <p>Esto es un extracto real de la semana del 2 de diciembre de 2026. La columna de la izquierda es lo primero que miras: cuántos días quedan.</p>
+        <p>El presupuesto es el total de la convocatoria, no lo que cobra cada empresa.</p>
+      </div>
+      <div>
+        <div class="tw"><table>
+          <caption>Extracto · semana del 2 de dic. de 2026</caption>
+          <thead><tr><th>Quedan</th><th>Ayuda</th><th>Presupuesto</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">Vencen este mes</td></tr>
+            <tr>
+              <td><div class="d u">16 d<small>18 dic 2026</small><span class="bar"><i style="width:4%"></i></span></div></td>
+              <td><span class="t">Contratación Talento Joven 2026</span><span class="o">Cámara de Comercio de Madrid · pymes que contratan</span></td>
+              <td class="m">5.000 €</td>
+            </tr>
+            <tr>
+              <td><div class="d u">29 d<small>31 dic 2026</small><span class="bar"><i style="width:8%"></i></span></div></td>
+              <td><span class="t">Innovación y uso de nuevas tecnologías, ámbito empresarial</span><span class="o">Ayuntamiento de Colmenar Viejo · empresas del municipio</span></td>
+              <td class="m">200.000 €</td>
+            </tr>
+            <tr class="grp"><td colspan="3">Abiertas durante 2027 o más</td></tr>
+            <tr>
+              <td><div class="d">363 d<small>30 nov 2027</small><span class="bar"><i style="width:99%"></i></span></div></td>
+              <td><span class="t">Compromiso de contratación de desempleados 2027, línea empresas</span><span class="o">Consejería de Economía, Hacienda y Empleo</span></td>
+              <td class="m">3.040.000 €</td>
+            </tr>
+            <tr>
+              <td><div class="d">760 d<small>31 dic 2028</small><span class="bar"><i style="width:100%"></i></span></div></td>
+              <td><span class="t">España Crece · ICO Crecimiento y Expansión (minimis general)</span><span class="o">Instituto de Crédito Oficial · financiación</span></td>
+              <td class="m">57.000.000 €</td>
+            </tr>
+            <tr class="grp"><td colspan="3">Sin fecha publicada</td></tr>
+            <tr>
+              <td><span class="pill">confirmar</span></td>
+              <td><span class="t">Proyectos de digitalización de la pyme madrileña 2026</span><span class="o">Consejería de Economía, Hacienda y Empleo</span></td>
+              <td class="m">10.000.000 €</td>
+            </tr>
+            <tr>
+              <td><span class="pill">confirmar</span></td>
+              <td><span class="t">Reactivación de establecimientos comerciales con obras en infraestructuras</span><span class="o">Consejería de Economía, Hacienda y Empleo · comercio</span></td>
+              <td class="m">500.000 €</td>
+            </tr>
+            <tr>
+              <td><span class="pill">confirmar</span></td>
+              <td><span class="t">Nuevo establecimiento comercial, línea 1</span><span class="o">Comunidad de Madrid · comercio</span></td>
+              <td class="m">350.000 €</td>
+            </tr>
+          </tbody>
+        </table></div>
+        <p class="pie">Las barras comparan los días que quedan sobre un máximo de 365.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Cómo se hace</p>
+        <h2>Leemos los boletines para que no tengas que hacerlo</h2>
+      </div>
+      <div class="prosa">
+        <p>Cada día recogemos las convocatorias nuevas. Descartamos las que no son para empresas: convenios con asociaciones, premios, becas, concursos municipales. De lo que queda, nos quedamos con lo que tiene plazo vigente.</p>
+        <p>Las que no publican fecha las abrimos una a una y leemos las bases. Si siguen abiertas, entran en el aviso con su fecha real. Si no podemos saberlo, aparecen marcadas como <strong>confirmar</strong>.</p>
+        <dl class="f">
+          <dt>Fuentes</dt><dd>Base de Datos Nacional de Subvenciones (BDNS) y Boletín Oficial de la Comunidad de Madrid (BOCM).</dd>
+          <dt>Ámbito</dt><dd>Comunidad de Madrid, ayuntamientos de la región y programas estatales que aplican a Madrid.</dd>
+          <dt>Orden</dt><dd>Por días restantes y, dentro de cada tramo, por sector (CNAE).</dd>
+          <dt>Cuándo</dt><dd>Cada lunes por la mañana, por correo.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Alcance</p>
+        <h2>Lo que no hacemos</h2>
+      </div>
+      <div class="prosa">
+        <p>No tramitamos ayudas ni presentamos solicitudes. Eso lo sigues haciendo tú, y es un servicio que puedes cobrar a tu cliente.</p>
+        <p>No sustituimos las bases oficiales. Cada línea enlaza a la convocatoria y conviene comprobar requisitos y plazo ahí antes de decirle nada a un cliente.</p>
+        <p>No cubrimos toda España. De momento solo Madrid, para hacerlo bien.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserva">
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Lista de espera</p>
+        <h2>Cuéntanos un poco más de tu gestoría</h2>
+        <p>Si ya te has apuntado arriba, esto es opcional. Nos ayuda a decidir qué sectores cubrir primero.</p>
+        <p>Apuntarte no te compromete a nada. Los primeros de la lista recibirán el servicio sin coste durante el piloto.</p>
+      </div>
+      <div>
+        <h2>Completar mi solicitud</h2>
+        <form id="f" novalidate>
+          <div><label for="g">Gestoría o asesoría</label><input id="g" name="gestoria" required autocomplete="organization"></div>
+          <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="n">Clientes aproximados</label>
+            <select id="n" name="clientes"><option>Menos de 50</option><option>50 a 150</option><option>150 a 400</option><option>Más de 400</option></select></div>
+          <div><label for="s">Sectores que más llevas (opcional)</label><input id="s" name="sectores" placeholder="comercio, construcción, servicios"></div>
+          <div><button class="btn" type="submit">Apuntarme a la lista</button></div>
+          <p class="ok" id="ok" role="status" hidden>Apuntado. Te escribimos cuando el primer aviso esté listo.</p>
+          <p class="legal" id="err" role="alert" hidden></p>
+          <p class="legal">Usamos tus datos solo para escribirte sobre este servicio. Si quieres que los borremos, dínoslo y lo hacemos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>Servicio informativo. Los datos proceden de la BDNS y del BOCM; comprueba siempre plazos y requisitos en las bases oficiales.</footer>
+</div>
+
+<script>
+// URL que recibe las solicitudes (Formspree, formulario propio, webhook). Vacío = modo prueba: no se envía a ningún sitio.
+const ENDPOINT = "https://formspree.io/f/mqpqrgkw";
+function conectar(form, ok, err, origen, exigeNombre) {
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault(); ok.hidden = true; err.hidden = true;
+    const d = Object.fromEntries(new FormData(form));
+    if ((exigeNombre && !(d.gestoria || "").trim()) || !/^\S+@\S+\.\S+$/.test(d.email || "")) {
+      err.textContent = exigeNombre ? "Escribe el nombre de la gestoría y un email válido." : "Escribe un email válido.";
+      err.hidden = false; return;
+    }
+    d.origen = origen; d.fecha = new Date().toISOString();
+    try {
+      if (ENDPOINT) { const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(d)}); if (!r.ok) throw new Error(r.status); }
+      ok.hidden = false; form.reset();
+    } catch (e) { err.textContent = "No se pudo enviar. Inténtalo otra vez en un momento."; err.hidden = false; }
+  });
+}
+const $ = (id) => document.getElementById(id);
+conectar($("fh"), $("okh"), $("errh"), "portada", false);
+conectar($("f"), $("ok"), $("err"), "formulario-completo", true);
+</script>
+</body>
+</html>
