@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Faktur · Ayudas para pymes</title>
 <meta name="description" content="Boletín semanal y gratuito con las ayudas abiertas para pymes, con el plazo comprobado en la ficha oficial. Para gestorías y asesorías.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,12 +27,7 @@
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121715;--surface:#1a211e;--ink:#e8ece6;--muted:#9aa59d;--rule:#2f3834;
-  --accent:#8d9bff;--accent-ink:#0c1020;--urgent:#f2b45a;--urgent-bg:#3a2a10;--bar:#e8ece6;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121715;--surface:#1a211e;--ink:#e8ece6;--muted:#9aa59d;--rule:#2f3834;
-  --accent:#8d9bff;--accent-ink:#0c1020;--urgent:#f2b45a;--urgent-bg:#3a2a10;--bar:#e8ece6;color-scheme:dark}
+:root{color-scheme:light only}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
