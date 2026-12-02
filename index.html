@@ -56,6 +56,11 @@ form.inline{display:flex;gap:0;max-width:480px}
 form.inline input{border-right:0;min-width:0}
 form.inline .btn{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.incluye{margin:0;padding:0;list-style:none}
+.incluye li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);column-gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.incluye li:last-child{border-bottom:1px solid var(--rule)}
+.incluye b{font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.incluye span{font-size:16px}
 .embudo{margin:0;padding:0;list-style:none;font-family:var(--mono)}
 .embudo li{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
 .embudo li:last-child{border-bottom:1px solid var(--rule)}
@@ -132,7 +137,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
 
   <div class="hero">
     <div>
-      <h1>Se publicaron 182 ayudas para pymes de Madrid en un año. 17 siguen abiertas.</h1>
+      <h1>Las ayudas para pymes de Madrid que siguen abiertas, ordenadas por los días que les quedan.</h1>
       <p class="lead">Estamos preparando un aviso semanal con las que siguen abiertas, ordenadas por los días que les quedan, para que tu gestoría se lo reenvíe al cliente al que le encaja.</p>
       <p class="eyebrow" style="margin-bottom:8px">Lista de espera</p>
       <form id="fh" class="inline" novalidate>
@@ -145,11 +150,13 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
       <p class="legal" style="margin-top:10px">Sin pago ni compromiso. Solo te avisamos cuando salga.</p>
     </div>
     <div>
-      <ul class="embudo">
-        <li><b>182</b><span>convocatorias para pymes con ámbito Madrid, últimos 12 meses</span></li>
-        <li class="hl"><b>17</b><span>con plazo de solicitud que no ha vencido</span></li>
+      <ul class="incluye">
+        <li><b>Quedan</b><span>Días hasta el fin del plazo y fecha exacta.</span></li>
+        <li><b>Para quién</b><span>Organismo y tipo de empresa a la que va dirigida.</span></li>
+        <li><b>Cuánto</b><span>Presupuesto total de la convocatoria.</span></li>
+        <li><b>Dónde</b><span>Enlace a la convocatoria oficial.</span></li>
       </ul>
-      <p class="fuente-nota">BDNS, convocatorias con beneficiario pyme en la Comunidad y el municipio de Madrid. Cifras a 2 de diciembre de 2026.</p>
+      <p class="fuente-nota">Fuentes: Base de Datos Nacional de Subvenciones y Boletín Oficial de la Comunidad de Madrid.</p>
     </div>
   </div>
 
@@ -158,7 +165,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
       <div class="side">
         <p class="eyebrow">El aviso del lunes</p>
         <h2>Una lista, ordenada por lo que vence antes</h2>
-        <p>Esto es un extracto real de la semana del 2 de diciembre de 2026. La columna de la izquierda es lo primero que miras: cuántos días quedan.</p>
+        <p>Esto es un extracto de la semana del 2 de diciembre de 2026, con los plazos comprobados contra la ficha oficial de cada convocatoria. La columna de la izquierda es lo primero que miras: cuántos días quedan.</p>
         <p>El presupuesto es el total de la convocatoria, no lo que cobra cada empresa.</p>
       </div>
       <div>
@@ -168,21 +175,21 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
           <tbody>
             <tr class="grp"><td colspan="3">Vencen este mes</td></tr>
             <tr>
-              <td><div class="d u">16 d<small>18 dic 2026</small><span class="bar"><i style="width:4%"></i></span></div></td>
-              <td><span class="t">Contratación Talento Joven 2026</span><span class="o">Cámara de Comercio de Madrid · pymes que contratan</span></td>
-              <td class="m">5.000 €</td>
+              <td><div class="d u">29 d<small>31 dic 2026</small><span class="bar"><i style="width:8%"></i></span></div></td>
+              <td><span class="t">Proyectos de digitalización de la pyme madrileña 2026</span><span class="o">Consejería de Economía, Hacienda y Empleo · pymes</span></td>
+              <td class="m">10.000.000 €</td>
+            </tr>
+            <tr>
+              <td><div class="d u">29 d<small>31 dic 2026</small><span class="bar"><i style="width:8%"></i></span></div></td>
+              <td><span class="t">Nuevo establecimiento comercial, línea 1</span><span class="o">Consejería de Presidencia, Justicia y Administración Local · comercio</span></td>
+              <td class="m">350.000 €</td>
             </tr>
             <tr>
               <td><div class="d u">29 d<small>31 dic 2026</small><span class="bar"><i style="width:8%"></i></span></div></td>
               <td><span class="t">Innovación y uso de nuevas tecnologías, ámbito empresarial</span><span class="o">Ayuntamiento de Colmenar Viejo · empresas del municipio</span></td>
               <td class="m">200.000 €</td>
             </tr>
-            <tr class="grp"><td colspan="3">Abiertas durante 2027 o más</td></tr>
-            <tr>
-              <td><div class="d">363 d<small>30 nov 2027</small><span class="bar"><i style="width:99%"></i></span></div></td>
-              <td><span class="t">Compromiso de contratación de desempleados 2027, línea empresas</span><span class="o">Consejería de Economía, Hacienda y Empleo</span></td>
-              <td class="m">3.040.000 €</td>
-            </tr>
+            <tr class="grp"><td colspan="3">Abiertas hasta 2028</td></tr>
             <tr>
               <td><div class="d">760 d<small>31 dic 2028</small><span class="bar"><i style="width:100%"></i></span></div></td>
               <td><span class="t">España Crece · ICO Crecimiento y Expansión (minimis general)</span><span class="o">Instituto de Crédito Oficial · financiación</span></td>
@@ -191,18 +198,8 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
             <tr class="grp"><td colspan="3">Sin fecha publicada</td></tr>
             <tr>
               <td><span class="pill">confirmar</span></td>
-              <td><span class="t">Proyectos de digitalización de la pyme madrileña 2026</span><span class="o">Consejería de Economía, Hacienda y Empleo</span></td>
-              <td class="m">10.000.000 €</td>
-            </tr>
-            <tr>
-              <td><span class="pill">confirmar</span></td>
               <td><span class="t">Reactivación de establecimientos comerciales con obras en infraestructuras</span><span class="o">Consejería de Economía, Hacienda y Empleo · comercio</span></td>
               <td class="m">500.000 €</td>
-            </tr>
-            <tr>
-              <td><span class="pill">confirmar</span></td>
-              <td><span class="t">Nuevo establecimiento comercial, línea 1</span><span class="o">Comunidad de Madrid · comercio</span></td>
-              <td class="m">350.000 €</td>
             </tr>
           </tbody>
         </table></div>
