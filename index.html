@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faktur · Ayudas para pymes de Madrid</title>
-<meta name="description" content="Cada lunes, las ayudas para pymes de Madrid que siguen abiertas, ordenadas por los días que les quedan. Para gestorías y asesorías.">
+<meta name="description" content="Aviso semanal de ayudas y subvenciones abiertas para pymes de Madrid, con plazos contrastados con la ficha oficial. Para gestorías y asesorías.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -152,47 +152,59 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
 @media (max-width:760px){.stick{display:block}}
 @media (prefers-reduced-motion:no-preference){.stick{transition:transform .2s}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+
+/* marca */
+.mark{display:flex;align-items:center;gap:10px}
+.mark svg{display:block;color:var(--accent)}
+.band{display:flex;flex-wrap:wrap;gap:6px 28px;padding:16px 0;border-top:1px solid var(--rule);font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.band b{color:var(--ink);font-weight:600}
+section.first{border-top:1px solid var(--rule)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="mark">Faktur<i>.</i></div>
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="4.5" fill="currentColor"/><rect x="2" y="9.75" width="13" height="4.5" fill="currentColor"/><rect x="2" y="16.5" width="6" height="4.5" fill="currentColor"/></svg>
+      <span>Faktur<i>.</i></span>
+    </div>
     <small>Boletín semanal<br>Ayudas para pymes · Madrid</small>
   </header>
 
   <div class="hero">
     <div>
+      <p class="eyebrow" style="margin-bottom:16px">Para gestorías y asesorías</p>
       <h1>Las ayudas para pymes de Madrid que siguen abiertas, ordenadas por los días que les quedan.</h1>
-      <p class="lead">Estamos preparando un aviso semanal con las que siguen abiertas, ordenadas por los días que les quedan, para que tu gestoría se lo reenvíe al cliente al que le encaja.</p>
-      <p class="eyebrow" style="margin-bottom:8px">Lista de espera</p>
+      <p class="lead">Cada lunes, un aviso con lo que está abierto en Madrid, lo que vence primero y a qué clientes les encaja. Plazos contrastados con la ficha oficial de cada convocatoria.</p>
+      <p class="eyebrow" style="margin-bottom:8px">Acceso anticipado</p>
       <form id="fh" class="inline" novalidate>
         <label for="eh" class="sr">Email</label>
         <input id="eh" name="email" type="email" placeholder="tu@gestoria.es" autocomplete="email" required>
-        <button class="btn" type="submit">Apuntarme</button>
+        <button class="btn" type="submit">Solicitar acceso</button>
       </form>
-      <p class="legal" id="okh" role="status" hidden style="margin-top:10px">Apuntado. Te escribimos cuando el primer aviso esté listo.</p>
+      <p class="legal" id="okh" role="status" hidden style="margin-top:10px">Recibido. Te escribimos en cuanto abramos tu acceso.</p>
       <p class="legal" id="errh" role="alert" hidden style="margin-top:10px"></p>
-      <p class="legal" style="margin-top:10px">Sin pago ni compromiso. Solo te avisamos cuando salga.</p>
+      <p class="legal" style="margin-top:10px">Sin pago ni compromiso. Las primeras gestorías usan el servicio sin coste durante el piloto.</p>
     </div>
     <div>
       <ul class="incluye">
-        <li><b>Quedan</b><span>Días hasta el fin del plazo y fecha exacta.</span></li>
-        <li><b>Para quién</b><span>Organismo y tipo de empresa a la que va dirigida.</span></li>
-        <li><b>Cuánto</b><span>Presupuesto total de la convocatoria.</span></li>
-        <li><b>Dónde</b><span>Enlace a la convocatoria oficial.</span></li>
+        <li><b>Plazo</b><span>Días hasta el cierre y fecha exacta.</span></li>
+        <li><b>Destinatario</b><span>Organismo y tipo de empresa a la que va dirigida.</span></li>
+        <li><b>Presupuesto</b><span>Total de la convocatoria.</span></li>
+        <li><b>Fuente</b><span>Enlace a la convocatoria oficial.</span></li>
       </ul>
-      <p class="fuente-nota">Fuentes: Base de Datos Nacional de Subvenciones y Boletín Oficial de la Comunidad de Madrid.</p>
     </div>
   </div>
 
-  <section>
+  <div class="band"><b>Fuentes oficiales</b><span>BDNS</span><span>BOCM</span><span>ICO</span><span>Ayuntamientos de la Comunidad de Madrid</span></div>
+
+  <section class="first">
     <div class="cols">
       <div class="side">
         <p class="eyebrow">El aviso del lunes</p>
-        <h2>Una lista, ordenada por lo que vence antes</h2>
-        <p>Esto es un extracto de la semana del 2 de diciembre de 2026, con los plazos comprobados contra la ficha oficial de cada convocatoria. La columna de la izquierda es lo primero que miras: cuántos días quedan.</p>
-        <p>El presupuesto es el total de la convocatoria, no lo que cobra cada empresa.</p>
+        <h2>Cada ayuda, con los días que le quedan</h2>
+        <p>Extracto del aviso de la semana del 2 de diciembre de 2026. Los plazos están contrastados con la ficha oficial de cada convocatoria.</p>
+        <p>El presupuesto es el total de la convocatoria, no el importe por empresa.</p>
       </div>
       <div>
         <div class="tw"><table>
@@ -221,7 +233,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
               <td><span class="t">España Crece · ICO Crecimiento y Expansión (minimis general)</span><span class="o">Instituto de Crédito Oficial · financiación</span></td>
               <td class="m">57.000.000 €</td>
             </tr>
-            <tr class="grp"><td colspan="3">Sin fecha publicada</td></tr>
+            <tr class="grp"><td colspan="3">Plazo por confirmar</td></tr>
             <tr>
               <td><span class="pill">confirmar</span></td>
               <td><span class="t">Reactivación de establecimientos comerciales con obras en infraestructuras</span><span class="o">Consejería de Economía, Hacienda y Empleo · comercio</span></td>
@@ -229,7 +241,7 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
             </tr>
           </tbody>
         </table></div>
-        <p class="pie">Las barras comparan los días que quedan sobre un máximo de 365.</p>
+        <p class="pie">Las barras comparan los días restantes sobre un máximo de 365.</p>
       </div>
     </div>
   </section>
@@ -237,17 +249,17 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
   <section>
     <div class="cols">
       <div class="side">
-        <p class="eyebrow">Cómo se hace</p>
-        <h2>Leemos los boletines para que no tengas que hacerlo</h2>
+        <p class="eyebrow">Criterio</p>
+        <h2>Qué entra en el aviso y qué no</h2>
+        <p>Cada día revisamos las convocatorias nuevas y descartamos las que no son para empresas, para que el aviso sea corto y útil.</p>
       </div>
       <div class="prosa">
-        <p>Cada día recogemos las convocatorias nuevas. Descartamos las que no son para empresas: convenios con asociaciones, premios, becas, concursos municipales. De lo que queda, nos quedamos con lo que tiene plazo vigente.</p>
-        <p>Las que no publican fecha las abrimos una a una y leemos las bases. Si siguen abiertas, entran en el aviso con su fecha real. Si no podemos saberlo, aparecen marcadas como <strong>confirmar</strong>.</p>
-        <dl class="f">
-          <dt>Fuentes</dt><dd>Base de Datos Nacional de Subvenciones (BDNS) y Boletín Oficial de la Comunidad de Madrid (BOCM).</dd>
-          <dt>Ámbito</dt><dd>Comunidad de Madrid, ayuntamientos de la región y programas estatales que aplican a Madrid.</dd>
+        <dl class="f" style="margin-top:0">
+          <dt>Entra</dt><dd>Ayudas y subvenciones para pymes y autónomos, de ámbito Madrid o estatales aplicables a Madrid.</dd>
+          <dt>No entra</dt><dd>Convenios, subvenciones nominativas, premios, becas y ayudas sociales.</dd>
+          <dt>Plazo</dt><dd>La fecha de cierre se comprueba en la ficha oficial. Si la convocatoria no la publica, leemos las bases. Si tampoco así se puede saber, queda marcada como <strong>confirmar</strong>.</dd>
           <dt>Orden</dt><dd>Por días restantes y, dentro de cada tramo, por sector (CNAE).</dd>
-          <dt>Cuándo</dt><dd>Cada lunes por la mañana, por correo.</dd>
+          <dt>Entrega</dt><dd>Cada lunes por la mañana, por correo.</dd>
         </dl>
       </div>
     </div>
@@ -256,13 +268,13 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
   <section>
     <div class="cols">
       <div class="side">
-        <p class="eyebrow">Alcance</p>
-        <h2>Lo que no hacemos</h2>
+        <p class="eyebrow">Para tu gestoría</p>
+        <h2>Una lista que puedes reenviar a tus clientes</h2>
       </div>
       <div class="prosa">
-        <p>No tramitamos ayudas ni presentamos solicitudes. Eso lo sigues haciendo tú, y es un servicio que puedes cobrar a tu cliente.</p>
-        <p>No sustituimos las bases oficiales. Cada línea enlaza a la convocatoria y conviene comprobar requisitos y plazo ahí antes de decirle nada a un cliente.</p>
-        <p>No cubrimos toda España. De momento solo Madrid, para hacerlo bien.</p>
+        <p>El aviso va ordenado por sector, así que ves enseguida qué cliente de tu cartera puede beneficiarse de cada ayuda.</p>
+        <p>Cada línea enlaza a la convocatoria oficial. La tramitación sigue siendo tuya, y es un servicio que puedes facturar.</p>
+        <p>Las gestorías del acceso anticipado deciden con nosotros qué sectores se cubren primero y cómo se presenta el aviso.</p>
       </div>
     </div>
   </section>
@@ -270,21 +282,21 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
   <section id="reserva">
     <div class="cols">
       <div class="side">
-        <p class="eyebrow">Lista de espera</p>
-        <h2>Cuéntanos un poco más de tu gestoría</h2>
-        <p>Si ya te has apuntado arriba, esto es opcional. Nos ayuda a decidir qué sectores cubrir primero.</p>
-        <p>Apuntarte no te compromete a nada. Los primeros de la lista recibirán el servicio sin coste durante el piloto.</p>
+        <p class="eyebrow">Acceso anticipado</p>
+        <h2>Cuéntanos cómo es tu gestoría</h2>
+        <p>Si ya has dejado tu email arriba, este paso es opcional. Nos sirve para decidir qué sectores cubrir primero.</p>
+        <p>Solicitar acceso no te compromete a nada. Durante el piloto, el servicio no tiene coste.</p>
       </div>
       <div>
-        <h2>Completar mi solicitud</h2>
+        <h2>Completar la solicitud</h2>
         <form id="f" novalidate>
           <div><label for="g">Gestoría o asesoría</label><input id="g" name="gestoria" required autocomplete="organization"></div>
           <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
           <div><label for="n">Clientes aproximados</label>
             <select id="n" name="clientes"><option>Menos de 50</option><option>50 a 150</option><option>150 a 400</option><option>Más de 400</option></select></div>
           <div><label for="s">Sectores que más llevas (opcional)</label><input id="s" name="sectores" placeholder="comercio, construcción, servicios"></div>
-          <div><button class="btn" type="submit">Apuntarme a la lista</button></div>
-          <p class="ok" id="ok" role="status" hidden>Apuntado. Te escribimos cuando el primer aviso esté listo.</p>
+          <div><button class="btn" type="submit">Solicitar acceso</button></div>
+          <p class="ok" id="ok" role="status" hidden>Recibido. Te escribimos en cuanto abramos tu acceso.</p>
           <p class="legal" id="err" role="alert" hidden></p>
           <p class="legal">Usamos tus datos solo para escribirte sobre este servicio. Si quieres que los borremos, dínoslo y lo hacemos.</p>
         </form>
@@ -292,10 +304,10 @@ footer{border-top:1px solid var(--rule);padding-block:28px 56px;font:400 13px/1.
     </div>
   </section>
 
-  <footer>Servicio informativo. Los datos proceden de la BDNS y del BOCM; comprueba siempre plazos y requisitos en las bases oficiales.</footer>
+  <footer>Faktur · Servicio informativo. Datos de la BDNS, el BOCM y los organismos convocantes. Comprueba plazos y requisitos en las bases oficiales antes de trasladarlos a un cliente.</footer>
 </div>
 
-<div class="stick" id="stick"><a class="btn" href="#fh">Apuntarme a la lista de espera</a></div>
+<div class="stick" id="stick"><a class="btn" href="#fh">Solicitar acceso anticipado</a></div>
 
 <script>
 // URL que recibe las solicitudes (Formspree, formulario propio, webhook). Vacío = modo prueba: no se envía a ningún sitio.
